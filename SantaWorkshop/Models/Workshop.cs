@@ -72,6 +72,51 @@ namespace SantaWorkshop.Models
             return true;
         }
 
+        public bool CanBuild(ToyType toy)
+        {
+            return HoursLeft > 0 && Wood >= GetWoodCost(toy) && Paint >= GetPaintCost(toy);
+        }
+
+        public bool Build(ToyType toy)
+        {
+            if (!CanBuild(toy))
+            {
+                return false;
+            }
+            Wood -= GetWoodCost(toy);
+            Paint -= GetPaintCost(toy);
+            _workbench.Add(toy);
+            HoursLeft -= 1;
+            return true;
+        }
+
+        /*
+         * 4. feladat: Építhető-e a játék?
+• Hozd létre a Workshop osztályban a public bool CanBuild(ToyType toy) metódust. A
+költségeket a kész GetWoodCost(ToyType toy) és GetPaintCost(ToyType toy) metódus adja
+meg
+• Adj vissza true-t, ha van még munkaóra (a HoursLeft nagyobb, mint 0), és van elég alapanyag: a
+Wood legalább GetWoodCost(toy), a Paint legalább GetPaintCost(toy). Egyébként adj vissza
+false-t
+
+• Pontosan annyi alapanyag is elég: 2 fával és 1 festékkel a kisautó (ToyType.Car) már építhető
+5. feladat: Építés
+• Készíts a Workshop osztályba egy public bool Build(ToyType toy) metódust
+• Ha a CanBuild(toy) értéke false, ne változtass semmit, és adj vissza false-t
+• Egyébként vond le a Wood-ból és a Paint-ből a játék költségét, add hozzá a játékot a _workbench
+listához, csökkentsd a HoursLeft-et 1-gyel, és adj vissza true-t
+         */
+        public bool MixedPaint()
+        {
+            if (HoursLeft == 0)
+            {
+                return false;
+            }
+            Paint ++;
+            HoursLeft -= 1;
+            return true;
+        }
+
         public int GetWoodCost(ToyType toy)
         {
             switch (toy)

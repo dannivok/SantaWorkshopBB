@@ -46,8 +46,8 @@
             <TextBlock Text="{Binding HoursLeft, StringFormat='Hours left: {0}'}" />
             <TextBlock Text="{Binding Score, StringFormat='Score: {0}'}" Margin="0,0,0,10" />
 
-            <Button Content="Gather wood" />
-            <Button Content="Mix paint" />
+            <Button Command="{Binding GatherWoodCommand}" Content="Gather wood" />
+            <Button Command="{Binding MixedPaintCommand}" Content="Mix paint" />
             <Button Content="Build toy car" Margin="0,12,0,4" />
             <Button Content="Build doll" />
             <Button Content="Build robot" />
